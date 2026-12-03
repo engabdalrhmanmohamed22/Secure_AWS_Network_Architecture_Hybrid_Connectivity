@@ -8,3 +8,4 @@ crash.log
 *.ovpn
 *.pem
 *.key
+*:Zone.Identifier
