@@ -55,6 +55,7 @@ resource "tls_private_key" "p3_vpn_server" {
 resource "tls_cert_request" "p3_vpn_server" {
   count           = local.p3_generate_certs ? 1 : 0
   private_key_pem = tls_private_key.p3_vpn_server[0].private_key_pem
+  dns_names       = ["server.${var.p3_project_prefix}.vpn.local"]
 
   subject {
     common_name  = "server.${var.p3_project_prefix}.vpn.local"
@@ -195,6 +196,8 @@ resource "aws_ec2_client_vpn_network_association" "p3_private_2" {
   count                  = var.p3_enable_client_vpn ? 1 : 0
   client_vpn_endpoint_id = aws_ec2_client_vpn_endpoint.p3_main[0].id
   subnet_id              = aws_subnet.private_2.id
+
+  depends_on = [aws_ec2_client_vpn_network_association.p3_private_1]
 }
 
 resource "aws_ec2_client_vpn_authorization_rule" "p3_vpc_access" {
@@ -227,4 +230,6 @@ resource "aws_ec2_client_vpn_route" "p3_to_onprem_az2" {
   destination_cidr_block = var.p3_onprem_cidr
   target_vpc_subnet_id   = aws_ec2_client_vpn_network_association.p3_private_2[0].subnet_id
   description            = "Route on-premises CIDR through private subnet 2"
+
+  depends_on = [aws_ec2_client_vpn_route.p3_to_onprem_az1]
 }

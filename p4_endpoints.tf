@@ -13,7 +13,7 @@ resource "aws_security_group" "endpoints" {
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    security_groups = [var.ec2_security_group_id]
+    security_groups = [aws_security_group.ec2.id]
   }
 
   tags = { Name = "p4-vpce-sg" }
@@ -95,7 +95,7 @@ resource "aws_security_group" "pl_consumer" {
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"
-    security_groups = [var.ec2_security_group_id]
+    security_groups = [aws_security_group.ec2.id]
   }
 }
 

@@ -15,7 +15,7 @@ data "aws_ami" "p3_al2023" {
 
   filter {
     name   = "name"
-    values = ["al2023-ami-*-x86_64"]
+    values = ["al2023-ami-2023.*-x86_64"]
   }
 
   filter {
@@ -52,6 +52,7 @@ resource "aws_subnet" "p3_onprem_public" {
   count                   = var.p3_enable_simulated_onprem ? 1 : 0
   vpc_id                  = aws_vpc.p3_onprem[0].id
   cidr_block              = var.p3_onprem_subnet_cidr
+  availability_zone       = data.aws_availability_zones.available.names[0]
   map_public_ip_on_launch = true
 
   tags = merge(var.p3_common_tags, {
@@ -145,6 +146,8 @@ resource "aws_instance" "p3_onprem_router" {
   instance_type               = var.p3_onprem_instance_type
   subnet_id                   = aws_subnet.p3_onprem_public[0].id
   vpc_security_group_ids      = [aws_security_group.p3_onprem_router[0].id]
+  iam_instance_profile        = aws_iam_instance_profile.p2_ec2_ssm.name
+  key_name                    = var.p3_onprem_key_name != "" ? var.p3_onprem_key_name : null
   source_dest_check           = false
   associate_public_ip_address = true
 
@@ -161,6 +164,11 @@ resource "aws_instance" "p3_onprem_router" {
     sysctl --system
     systemctl enable --now ipsec
   EOF
+
+  depends_on = [
+    aws_internet_gateway.p3_onprem,
+    aws_route_table_association.p3_onprem_public,
+  ]
 
   tags = merge(var.p3_common_tags, {
     Name = "${var.p3_project_prefix}-sim-onprem-router"
@@ -191,6 +199,13 @@ resource "aws_customer_gateway" "p3_onprem" {
   bgp_asn    = var.p3_onprem_bgp_asn
   ip_address = local.p3_cgw_ip
   type       = "ipsec.1"
+
+  lifecycle {
+    precondition {
+      condition     = var.p3_enable_simulated_onprem || var.p3_onprem_public_ip != ""
+      error_message = "p3_onprem_public_ip must be set when p3_enable_simulated_onprem is false."
+    }
+  }
 
   tags = merge(var.p3_common_tags, {
     Name = "${var.p3_project_prefix}-onprem-cgw"
@@ -244,4 +259,6 @@ resource "aws_ec2_transit_gateway_route" "p3_to_onprem" {
   destination_cidr_block         = var.p3_onprem_cidr
   transit_gateway_attachment_id  = aws_vpn_connection.p3_onprem_to_tgw.transit_gateway_attachment_id
   transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.main.id
+
+  depends_on = [aws_ec2_transit_gateway_route_table_association.p3_vpn]
 }

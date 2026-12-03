@@ -68,6 +68,7 @@ resource "aws_flow_log" "to_cw" {
   iam_role_arn    = aws_iam_role.flow.arn
   log_destination = aws_cloudwatch_log_group.flow.arn
   tags            = { Name = "p4-flowlog-cw" }
+  depends_on      = [aws_iam_role_policy.flow]
 }
 
 # ---------- Detection: metric filters + alarms ----------
@@ -159,8 +160,9 @@ resource "aws_athena_workgroup" "p4" {
 }
 
 resource "aws_athena_database" "p4" {
-  name   = "p4_network"
-  bucket = aws_s3_bucket.athena_results.bucket
+  name          = "p4_network"
+  bucket        = aws_s3_bucket.athena_results.bucket
+  force_destroy = true
 }
 
 # جدول بـ partition projection: مفيش حاجة تعملها MSCK REPAIR
@@ -243,14 +245,18 @@ resource "aws_athena_named_query" "queries" {
 }
 
 # ---------- Traffic Mirroring ----------
+locals {
+  p4_traffic_mirroring_enabled = var.p4_enable_traffic_mirroring && var.p4_mirror_source_eni_id != "" && var.p4_mirror_target_eni_id != ""
+}
+
 resource "aws_ec2_traffic_mirror_filter" "all" {
-  count            = var.p4_enable_traffic_mirroring ? 1 : 0
+  count            = local.p4_traffic_mirroring_enabled ? 1 : 0
   description      = "p4 mirror filter"
   network_services = ["amazon-dns"]
 }
 
 resource "aws_ec2_traffic_mirror_filter_rule" "in_all" {
-  count                    = var.p4_enable_traffic_mirroring ? 1 : 0
+  count                    = local.p4_traffic_mirroring_enabled ? 1 : 0
   traffic_mirror_filter_id = aws_ec2_traffic_mirror_filter.all[0].id
   traffic_direction        = "ingress"
   rule_number              = 100
@@ -260,7 +266,7 @@ resource "aws_ec2_traffic_mirror_filter_rule" "in_all" {
 }
 
 resource "aws_ec2_traffic_mirror_filter_rule" "out_all" {
-  count                    = var.p4_enable_traffic_mirroring ? 1 : 0
+  count                    = local.p4_traffic_mirroring_enabled ? 1 : 0
   traffic_mirror_filter_id = aws_ec2_traffic_mirror_filter.all[0].id
   traffic_direction        = "egress"
   rule_number              = 100
@@ -270,13 +276,13 @@ resource "aws_ec2_traffic_mirror_filter_rule" "out_all" {
 }
 
 resource "aws_ec2_traffic_mirror_target" "collector" {
-  count                = var.p4_enable_traffic_mirroring ? 1 : 0
+  count                = local.p4_traffic_mirroring_enabled ? 1 : 0
   description          = "p4 collector"
   network_interface_id = var.p4_mirror_target_eni_id
 }
 
 resource "aws_ec2_traffic_mirror_session" "s" {
-  count                    = var.p4_enable_traffic_mirroring ? 1 : 0
+  count                    = local.p4_traffic_mirroring_enabled ? 1 : 0
   description              = "p4 mirror session"
   network_interface_id     = var.p4_mirror_source_eni_id
   traffic_mirror_filter_id = aws_ec2_traffic_mirror_filter.all[0].id
