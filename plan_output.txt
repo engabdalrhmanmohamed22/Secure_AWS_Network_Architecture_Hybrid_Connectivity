@@ -1,0 +1,3495 @@
+var.db_password
+  RDS database password
+
+  Enter a value: 
+
+data.aws_ami.amazon_linux: Reading...
+data.aws_iam_policy_document.p2_ec2_assume_role: Reading...
+data.aws_region.current: Reading...
+data.aws_iam_policy_document.p2_ec2_assume_role: Read complete after 0s [id=2851119427]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_availability_zones.available: Reading...
+data.aws_caller_identity.p3_current: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_iam_policy_document.flow_assume: Reading...
+data.aws_ami.p3_al2023[0]: Reading...
+data.aws_iam_policy_document.flow_assume: Read complete after 0s [id=2717921857]
+data.aws_caller_identity.p3_current: Read complete after 0s [id=026249143418]
+data.aws_caller_identity.current: Read complete after 0s [id=026249143418]
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+data.aws_ami.amazon_linux: Read complete after 1s [id=ami-000d209a4fc9822c4]
+data.aws_ami.p3_al2023[0]: Read complete after 1s [id=ami-000d209a4fc9822c4]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.flow_perm will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "flow_perm" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:DescribeLogGroups",
+              + "logs:DescribeLogStreams",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+        }
+    }
+
+  # data.aws_iam_policy_document.site will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "site" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "s3:GetObject",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "AllowCloudFrontOAC"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + (known after apply),
+                ]
+              + variable = "AWS:SourceArn"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "cloudfront.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+    }
+
+  # aws_acm_certificate.p3_vpn_client[0] will be created
+  + resource "aws_acm_certificate" "p3_vpn_client" {
+      + arn                       = (known after apply)
+      + certificate_body          = (known after apply)
+      + certificate_chain         = (known after apply)
+      + domain_name               = (known after apply)
+      + domain_validation_options = (known after apply)
+      + id                        = (known after apply)
+      + key_algorithm             = (known after apply)
+      + not_after                 = (known after apply)
+      + not_before                = (known after apply)
+      + pending_renewal           = (known after apply)
+      + private_key               = (sensitive value)
+      + private_key_wo            = (write-only attribute)
+      + region                    = "us-east-1"
+      + renewal_eligibility       = (known after apply)
+      + renewal_summary           = (known after apply)
+      + status                    = (known after apply)
+      + subject_alternative_names = (known after apply)
+      + tags                      = {
+          + "Name"  = "depi-team-1-client-vpn-client-cert"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-client-vpn-client-cert"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + type                      = (known after apply)
+      + validation_emails         = (known after apply)
+      + validation_method         = (known after apply)
+
+      + options (known after apply)
+    }
+
+  # aws_acm_certificate.p3_vpn_server[0] will be created
+  + resource "aws_acm_certificate" "p3_vpn_server" {
+      + arn                       = (known after apply)
+      + certificate_body          = (known after apply)
+      + certificate_chain         = (known after apply)
+      + domain_name               = (known after apply)
+      + domain_validation_options = (known after apply)
+      + id                        = (known after apply)
+      + key_algorithm             = (known after apply)
+      + not_after                 = (known after apply)
+      + not_before                = (known after apply)
+      + pending_renewal           = (known after apply)
+      + private_key               = (sensitive value)
+      + private_key_wo            = (write-only attribute)
+      + region                    = "us-east-1"
+      + renewal_eligibility       = (known after apply)
+      + renewal_summary           = (known after apply)
+      + status                    = (known after apply)
+      + subject_alternative_names = (known after apply)
+      + tags                      = {
+          + "Name"  = "depi-team-1-client-vpn-server-cert"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-client-vpn-server-cert"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + type                      = (known after apply)
+      + validation_emails         = (known after apply)
+      + validation_method         = (known after apply)
+
+      + options (known after apply)
+    }
+
+  # aws_athena_database.p4 will be created
+  + resource "aws_athena_database" "p4" {
+      + bucket        = "depi-team-1-p4-athena-results-026249143418"
+      + force_destroy = true
+      + id            = (known after apply)
+      + name          = "p4_network"
+      + region        = "us-east-1"
+    }
+
+  # aws_athena_named_query.create_table will be created
+  + resource "aws_athena_named_query" "create_table" {
+      + database  = "p4_network"
+      + id        = (known after apply)
+      + name      = "00-create-vpc-flow-logs-table"
+      + query     = <<-EOT
+            CREATE EXTERNAL TABLE IF NOT EXISTS vpc_flow_logs (
+              version int, account_id string, interface_id string,
+              srcaddr string, dstaddr string, srcport int, dstport int,
+              protocol bigint, packets bigint, bytes bigint,
+              start bigint, `end` bigint, action string, log_status string
+            )
+            PARTITIONED BY (`date` string)
+            ROW FORMAT DELIMITED FIELDS TERMINATED BY ' '
+            LOCATION 's3://depi-team-1-p4-flowlogs-026249143418/AWSLogs/026249143418/vpcflowlogs/us-east-1/'
+            TBLPROPERTIES (
+              'skip.header.line.count'='1',
+              'projection.enabled'='true',
+              'projection.date.type'='date',
+              'projection.date.range'='2026/01/01,NOW',
+              'projection.date.format'='yyyy/MM/dd',
+              'projection.date.interval'='1',
+              'projection.date.interval.unit'='DAYS',
+              'storage.location.template'='s3://depi-team-1-p4-flowlogs-026249143418/AWSLogs/026249143418/vpcflowlogs/us-east-1/${date}'
+            );
+        EOT
+      + region    = "us-east-1"
+      + workgroup = (known after apply)
+    }
+
+  # aws_athena_named_query.queries["01-top-rejected-sources"] will be created
+  + resource "aws_athena_named_query" "queries" {
+      + database  = "p4_network"
+      + id        = (known after apply)
+      + name      = "01-top-rejected-sources"
+      + query     = <<-EOT
+            SELECT srcaddr, dstport, COUNT(*) AS rejects
+            FROM vpc_flow_logs
+            WHERE action = 'REJECT' AND "date" >= date_format(current_date - interval '1' day, '%Y/%m/%d')
+            GROUP BY srcaddr, dstport ORDER BY rejects DESC LIMIT 20;
+        EOT
+      + region    = "us-east-1"
+      + workgroup = (known after apply)
+    }
+
+  # aws_athena_named_query.queries["02-ssh-rdp-attempts"] will be created
+  + resource "aws_athena_named_query" "queries" {
+      + database  = "p4_network"
+      + id        = (known after apply)
+      + name      = "02-ssh-rdp-attempts"
+      + query     = <<-EOT
+            SELECT srcaddr, dstaddr, dstport, action, COUNT(*) AS hits
+            FROM vpc_flow_logs
+            WHERE dstport IN (22, 3389)
+            GROUP BY srcaddr, dstaddr, dstport, action ORDER BY hits DESC LIMIT 50;
+        EOT
+      + region    = "us-east-1"
+      + workgroup = (known after apply)
+    }
+
+  # aws_athena_named_query.queries["03-port-scan-detection"] will be created
+  + resource "aws_athena_named_query" "queries" {
+      + database  = "p4_network"
+      + id        = (known after apply)
+      + name      = "03-port-scan-detection"
+      + query     = <<-EOT
+            SELECT srcaddr, COUNT(DISTINCT dstport) AS distinct_ports, COUNT(*) AS flows
+            FROM vpc_flow_logs
+            GROUP BY srcaddr HAVING COUNT(DISTINCT dstport) > 15
+            ORDER BY distinct_ports DESC;
+        EOT
+      + region    = "us-east-1"
+      + workgroup = (known after apply)
+    }
+
+  # aws_athena_named_query.queries["04-top-talkers-bytes"] will be created
+  + resource "aws_athena_named_query" "queries" {
+      + database  = "p4_network"
+      + id        = (known after apply)
+      + name      = "04-top-talkers-bytes"
+      + query     = <<-EOT
+            SELECT srcaddr, dstaddr, SUM(bytes) AS total_bytes
+            FROM vpc_flow_logs
+            GROUP BY srcaddr, dstaddr ORDER BY total_bytes DESC LIMIT 20;
+        EOT
+      + region    = "us-east-1"
+      + workgroup = (known after apply)
+    }
+
+  # aws_athena_named_query.queries["05-possible-exfiltration"] will be created
+  + resource "aws_athena_named_query" "queries" {
+      + database  = "p4_network"
+      + id        = (known after apply)
+      + name      = "05-possible-exfiltration"
+      + query     = <<-EOT
+            -- داتا خارجة بكميات كبيرة لعناوين برا الـ VPC (عدّل الـ CIDR)
+            SELECT srcaddr, dstaddr, SUM(bytes) AS out_bytes
+            FROM vpc_flow_logs
+            WHERE srcaddr LIKE '10.%' AND dstaddr NOT LIKE '10.%' AND action = 'ACCEPT'
+            GROUP BY srcaddr, dstaddr HAVING SUM(bytes) > 104857600
+            ORDER BY out_bytes DESC;
+        EOT
+      + region    = "us-east-1"
+      + workgroup = (known after apply)
+    }
+
+  # aws_athena_named_query.queries["06-compromised-instance-ir"] will be created
+  + resource "aws_athena_named_query" "queries" {
+      + database  = "p4_network"
+      + id        = (known after apply)
+      + name      = "06-compromised-instance-ir"
+      + query     = <<-EOT
+            -- كل traffic الـ ENI المشتبه فيه (غيّر الـ interface_id)
+            SELECT from_unixtime(start) AS ts, srcaddr, dstaddr, srcport, dstport, protocol, action, bytes
+            FROM vpc_flow_logs
+            WHERE interface_id = 'eni-REPLACE_ME'
+            ORDER BY start DESC LIMIT 500;
+        EOT
+      + region    = "us-east-1"
+      + workgroup = (known after apply)
+    }
+
+  # aws_athena_workgroup.p4 will be created
+  + resource "aws_athena_workgroup" "p4" {
+      + arn           = (known after apply)
+      + force_destroy = true
+      + id            = (known after apply)
+      + name          = "p4-network-analysis"
+      + region        = "us-east-1"
+      + state         = "ENABLED"
+      + tags_all      = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+
+      + configuration {
+          + enable_minimum_encryption_configuration = (known after apply)
+          + enforce_workgroup_configuration         = true
+          + publish_cloudwatch_metrics_enabled      = true
+          + requester_pays_enabled                  = false
+
+          + result_configuration {
+              + output_location = "s3://depi-team-1-p4-athena-results-026249143418/results/"
+            }
+        }
+    }
+
+  # aws_cloudfront_distribution.site will be created
+  + resource "aws_cloudfront_distribution" "site" {
+      + arn                             = (known after apply)
+      + caller_reference                = (known after apply)
+      + comment                         = "p4 secure edge lab"
+      + continuous_deployment_policy_id = (known after apply)
+      + default_root_object             = "index.html"
+      + domain_name                     = (known after apply)
+      + enabled                         = true
+      + etag                            = (known after apply)
+      + hosted_zone_id                  = (known after apply)
+      + http_version                    = "http2"
+      + id                              = (known after apply)
+      + in_progress_validation_batches  = (known after apply)
+      + is_ipv6_enabled                 = false
+      + last_modified_time              = (known after apply)
+      + logging_v1_enabled              = (known after apply)
+      + price_class                     = "PriceClass_100"
+      + retain_on_delete                = false
+      + staging                         = false
+      + status                          = (known after apply)
+      + tags_all                        = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + trusted_key_groups              = (known after apply)
+      + trusted_signers                 = (known after apply)
+      + wait_for_deployment             = true
+
+      + default_cache_behavior {
+          + allowed_methods            = [
+              + "GET",
+              + "HEAD",
+            ]
+          + cache_policy_id            = "658327ea-f89d-4fab-a63d-7e88639e58f6"
+          + cached_methods             = [
+              + "GET",
+              + "HEAD",
+            ]
+          + compress                   = true
+          + default_ttl                = (known after apply)
+          + max_ttl                    = (known after apply)
+          + min_ttl                    = 0
+          + response_headers_policy_id = (known after apply)
+          + target_origin_id           = "s3-site"
+          + trusted_key_groups         = (known after apply)
+          + trusted_signers            = (known after apply)
+          + viewer_protocol_policy     = "redirect-to-https"
+
+          + grpc_config (known after apply)
+        }
+
+      + origin {
+          + connection_attempts         = 3
+          + connection_timeout          = 10
+          + domain_name                 = (known after apply)
+          + origin_access_control_id    = (known after apply)
+          + origin_id                   = "s3-site"
+          + response_completion_timeout = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + restrictions {
+          + geo_restriction {
+              + locations        = (known after apply)
+              + restriction_type = "none"
+            }
+        }
+
+      + viewer_certificate {
+          + cloudfront_default_certificate = true
+          + minimum_protocol_version       = "TLSv1.2_2021"
+        }
+    }
+
+  # aws_cloudfront_origin_access_control.oac will be created
+  + resource "aws_cloudfront_origin_access_control" "oac" {
+      + arn                               = (known after apply)
+      + description                       = "Managed by Terraform"
+      + etag                              = (known after apply)
+      + id                                = (known after apply)
+      + name                              = "p4-site-oac"
+      + origin_access_control_origin_type = "s3"
+      + signing_behavior                  = "always"
+      + signing_protocol                  = "sigv4"
+    }
+
+  # aws_cloudfront_response_headers_policy.security will be created
+  + resource "aws_cloudfront_response_headers_policy" "security" {
+      + arn  = (known after apply)
+      + etag = (known after apply)
+      + id   = (known after apply)
+      + name = "p4-security-headers"
+
+      + security_headers_config {
+          + content_type_options {
+              + override = true
+            }
+          + frame_options {
+              + frame_option = "DENY"
+              + override     = true
+            }
+          + referrer_policy {
+              + override        = true
+              + referrer_policy = "strict-origin-when-cross-origin"
+            }
+          + strict_transport_security {
+              + access_control_max_age_sec = 31536000
+              + include_subdomains         = true
+              + override                   = true
+            }
+        }
+    }
+
+  # aws_cloudwatch_log_group.flow will be created
+  + resource "aws_cloudwatch_log_group" "flow" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/depi/p4/vpc-flow-logs"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 30
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+    }
+
+  # aws_cloudwatch_log_group.p3_client_vpn[0] will be created
+  + resource "aws_cloudwatch_log_group" "p3_client_vpn" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/aws/client-vpn/depi-team-1"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags                        = {
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+    }
+
+  # aws_cloudwatch_log_group.p3_s2s_vpn_logs will be created
+  + resource "aws_cloudwatch_log_group" "p3_s2s_vpn_logs" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/aws/vpn/depi-team-1-site-to-site"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags                        = {
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+    }
+
+  # aws_cloudwatch_log_metric_filter.rejected_admin will be created
+  + resource "aws_cloudwatch_log_metric_filter" "rejected_admin" {
+      + apply_on_transformed_logs = (known after apply)
+      + id                        = (known after apply)
+      + log_group_name            = "/depi/p4/vpc-flow-logs"
+      + name                      = "p4-rejected-ssh-rdp"
+      + pattern                   = "[version, account, eni, source, destination, srcport, destport=22 || destport=3389, protocol, packets, bytes, start, end, action=REJECT, status]"
+      + region                    = "us-east-1"
+
+      + metric_transformation {
+          + name      = "RejectedAdminPortAttempts"
+          + namespace = "DEPI/P4"
+          + unit      = "None"
+          + value     = "1"
+        }
+    }
+
+  # aws_cloudwatch_log_metric_filter.rejected_all will be created
+  + resource "aws_cloudwatch_log_metric_filter" "rejected_all" {
+      + apply_on_transformed_logs = (known after apply)
+      + id                        = (known after apply)
+      + log_group_name            = "/depi/p4/vpc-flow-logs"
+      + name                      = "p4-rejected-all"
+      + pattern                   = "[version, account, eni, source, destination, srcport, destport, protocol, packets, bytes, start, end, action=REJECT, status]"
+      + region                    = "us-east-1"
+
+      + metric_transformation {
+          + name      = "RejectedTraffic"
+          + namespace = "DEPI/P4"
+          + unit      = "None"
+          + value     = "1"
+        }
+    }
+
+  # aws_cloudwatch_log_stream.p3_client_vpn[0] will be created
+  + resource "aws_cloudwatch_log_stream" "p3_client_vpn" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + log_group_name = "/aws/client-vpn/depi-team-1"
+      + name           = "connections"
+      + region         = "us-east-1"
+    }
+
+  # aws_cloudwatch_metric_alarm.reject_spike will be created
+  + resource "aws_cloudwatch_metric_alarm" "reject_spike" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "p4-rejected-traffic-spike"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "RejectedTraffic"
+      + namespace                             = "DEPI/P4"
+      + period                                = 300
+      + region                                = "us-east-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + threshold                             = 200
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.ssh_rdp_scan will be created
+  + resource "aws_cloudwatch_metric_alarm" "ssh_rdp_scan" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "p4-ssh-rdp-rejected-spike"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "RejectedAdminPortAttempts"
+      + namespace                             = "DEPI/P4"
+      + period                                = 300
+      + region                                = "us-east-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + threshold                             = 20
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_customer_gateway.p3_onprem will be created
+  + resource "aws_customer_gateway" "p3_onprem" {
+      + arn        = (known after apply)
+      + bgp_asn    = "65000"
+      + id         = (known after apply)
+      + ip_address = (known after apply)
+      + region     = "us-east-1"
+      + tags       = {
+          + "Name"  = "depi-team-1-onprem-cgw"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-onprem-cgw"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + type       = "ipsec.1"
+    }
+
+  # aws_db_instance.main will be created
+  + resource "aws_db_instance" "main" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = false
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = (known after apply)
+      + backup_target                         = (known after apply)
+      + backup_window                         = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "projectdb"
+      + db_subnet_group_name                  = "project-db-subnet-group"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "mysql"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = (known after apply)
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "project-main-database"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = (known after apply)
+      + multi_tenant                          = (known after apply)
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = (known after apply)
+      + password                              = (sensitive value)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = false
+      + region                                = "us-east-1"
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags                                  = {
+          + "Name" = "Project-Main-RDS"
+        }
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "Project-Main-RDS"
+          + "Project"   = "depi-team-1"
+        }
+      + timezone                              = (known after apply)
+      + upgrade_rollout_order                 = (known after apply)
+      + username                              = "admin"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # aws_db_subnet_group.main will be created
+  + resource "aws_db_subnet_group" "main" {
+      + arn                     = (known after apply)
+      + description             = "Managed by Terraform"
+      + id                      = (known after apply)
+      + name                    = "project-db-subnet-group"
+      + name_prefix             = (known after apply)
+      + region                  = "us-east-1"
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Name" = "Project-DB-Subnet-Group"
+        }
+      + tags_all                = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "Project-DB-Subnet-Group"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # aws_ec2_client_vpn_authorization_rule.p3_onprem_access[0] will be created
+  + resource "aws_ec2_client_vpn_authorization_rule" "p3_onprem_access" {
+      + authorize_all_groups   = true
+      + client_vpn_endpoint_id = (known after apply)
+      + description            = "Allow Client VPN users to reach on-premises CIDR via Transit Gateway"
+      + id                     = (known after apply)
+      + region                 = "us-east-1"
+      + target_network_cidr    = "192.168.0.0/16"
+    }
+
+  # aws_ec2_client_vpn_authorization_rule.p3_vpc_access[0] will be created
+  + resource "aws_ec2_client_vpn_authorization_rule" "p3_vpc_access" {
+      + authorize_all_groups   = true
+      + client_vpn_endpoint_id = (known after apply)
+      + description            = "Allow Client VPN users to access the main VPC"
+      + id                     = (known after apply)
+      + region                 = "us-east-1"
+      + target_network_cidr    = "10.0.0.0/16"
+    }
+
+  # aws_ec2_client_vpn_endpoint.p3_main[0] will be created
+  + resource "aws_ec2_client_vpn_endpoint" "p3_main" {
+      + arn                           = (known after apply)
+      + client_cidr_block             = "10.100.0.0/22"
+      + description                   = "depi-team-1 Client VPN for private VPC access"
+      + disconnect_on_session_timeout = (known after apply)
+      + dns_name                      = (known after apply)
+      + dns_servers                   = [
+          + "10.0.0.2",
+        ]
+      + endpoint_ip_address_type      = (known after apply)
+      + id                            = (known after apply)
+      + region                        = "us-east-1"
+      + security_group_ids            = (known after apply)
+      + self_service_portal           = "disabled"
+      + self_service_portal_url       = (known after apply)
+      + server_certificate_arn        = (known after apply)
+      + session_timeout_hours         = 24
+      + split_tunnel                  = true
+      + tags                          = {
+          + "Name"  = "depi-team-1-client-vpn"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                      = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-client-vpn"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + traffic_ip_address_type       = (known after apply)
+      + transport_protocol            = "udp"
+      + vpc_id                        = (known after apply)
+      + vpn_port                      = 443
+
+      + authentication_options {
+          + root_certificate_chain_arn     = (known after apply)
+          + type                           = "certificate-authentication"
+            # (3 unchanged attributes hidden)
+        }
+
+      + client_connect_options (known after apply)
+
+      + client_login_banner_options (known after apply)
+
+      + client_route_enforcement_options (known after apply)
+
+      + connection_log_options {
+          + cloudwatch_log_group  = "/aws/client-vpn/depi-team-1"
+          + cloudwatch_log_stream = "connections"
+          + enabled               = true
+        }
+
+      + transit_gateway_configuration (known after apply)
+    }
+
+  # aws_ec2_client_vpn_network_association.p3_private_1[0] will be created
+  + resource "aws_ec2_client_vpn_network_association" "p3_private_1" {
+      + association_id         = (known after apply)
+      + client_vpn_endpoint_id = (known after apply)
+      + id                     = (known after apply)
+      + region                 = "us-east-1"
+      + subnet_id              = (known after apply)
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_ec2_client_vpn_network_association.p3_private_2[0] will be created
+  + resource "aws_ec2_client_vpn_network_association" "p3_private_2" {
+      + association_id         = (known after apply)
+      + client_vpn_endpoint_id = (known after apply)
+      + id                     = (known after apply)
+      + region                 = "us-east-1"
+      + subnet_id              = (known after apply)
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_ec2_client_vpn_route.p3_to_onprem_az1[0] will be created
+  + resource "aws_ec2_client_vpn_route" "p3_to_onprem_az1" {
+      + client_vpn_endpoint_id        = (known after apply)
+      + description                   = "Route on-premises CIDR through private subnet 1"
+      + destination_cidr_block        = "192.168.0.0/16"
+      + id                            = (known after apply)
+      + origin                        = (known after apply)
+      + region                        = "us-east-1"
+      + target_vpc_subnet_id          = (known after apply)
+      + transit_gateway_attachment_id = (known after apply)
+      + type                          = (known after apply)
+    }
+
+  # aws_ec2_client_vpn_route.p3_to_onprem_az2[0] will be created
+  + resource "aws_ec2_client_vpn_route" "p3_to_onprem_az2" {
+      + client_vpn_endpoint_id        = (known after apply)
+      + description                   = "Route on-premises CIDR through private subnet 2"
+      + destination_cidr_block        = "192.168.0.0/16"
+      + id                            = (known after apply)
+      + origin                        = (known after apply)
+      + region                        = "us-east-1"
+      + target_vpc_subnet_id          = (known after apply)
+      + transit_gateway_attachment_id = (known after apply)
+      + type                          = (known after apply)
+    }
+
+  # aws_ec2_transit_gateway.main will be created
+  + resource "aws_ec2_transit_gateway" "main" {
+      + amazon_side_asn                    = 64512
+      + arn                                = (known after apply)
+      + association_default_route_table_id = (known after apply)
+      + auto_accept_shared_attachments     = "disable"
+      + default_route_table_association    = "disable"
+      + default_route_table_propagation    = "disable"
+      + description                        = "depi-team-1 hub Transit Gateway"
+      + dns_support                        = "enable"
+      + encryption_support                 = (known after apply)
+      + id                                 = (known after apply)
+      + multicast_support                  = "disable"
+      + owner_id                           = (known after apply)
+      + propagation_default_route_table_id = (known after apply)
+      + region                             = "us-east-1"
+      + security_group_referencing_support = "disable"
+      + tags                               = {
+          + "Name"  = "depi-team-1-tgw"
+          + "Owner" = "Person1"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-tgw"
+          + "Owner"     = "Person1"
+          + "Project"   = "depi-team-1"
+        }
+      + vpn_ecmp_support                   = "enable"
+    }
+
+  # aws_ec2_transit_gateway_route.p3_to_onprem[0] will be created
+  + resource "aws_ec2_transit_gateway_route" "p3_to_onprem" {
+      + blackhole                      = false
+      + destination_cidr_block         = "192.168.0.0/16"
+      + id                             = (known after apply)
+      + region                         = "us-east-1"
+      + transit_gateway_attachment_id  = (known after apply)
+      + transit_gateway_route_table_id = (known after apply)
+    }
+
+  # aws_ec2_transit_gateway_route_table.main will be created
+  + resource "aws_ec2_transit_gateway_route_table" "main" {
+      + arn                             = (known after apply)
+      + default_association_route_table = (known after apply)
+      + default_propagation_route_table = (known after apply)
+      + id                              = (known after apply)
+      + region                          = "us-east-1"
+      + tags                            = {
+          + "Name"  = "depi-team-1-tgw-main-rt"
+          + "Owner" = "Person1"
+        }
+      + tags_all                        = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-tgw-main-rt"
+          + "Owner"     = "Person1"
+          + "Project"   = "depi-team-1"
+        }
+      + transit_gateway_id              = (known after apply)
+    }
+
+  # aws_ec2_transit_gateway_route_table_association.main_vpc will be created
+  + resource "aws_ec2_transit_gateway_route_table_association" "main_vpc" {
+      + id                             = (known after apply)
+      + region                         = "us-east-1"
+      + replace_existing_association   = false
+      + resource_id                    = (known after apply)
+      + resource_type                  = (known after apply)
+      + transit_gateway_attachment_id  = (known after apply)
+      + transit_gateway_route_table_id = (known after apply)
+    }
+
+  # aws_ec2_transit_gateway_route_table_association.p3_vpn[0] will be created
+  + resource "aws_ec2_transit_gateway_route_table_association" "p3_vpn" {
+      + id                             = (known after apply)
+      + region                         = "us-east-1"
+      + replace_existing_association   = false
+      + resource_id                    = (known after apply)
+      + resource_type                  = (known after apply)
+      + transit_gateway_attachment_id  = (known after apply)
+      + transit_gateway_route_table_id = (known after apply)
+    }
+
+  # aws_ec2_transit_gateway_route_table_propagation.main_vpc will be created
+  + resource "aws_ec2_transit_gateway_route_table_propagation" "main_vpc" {
+      + id                             = (known after apply)
+      + region                         = "us-east-1"
+      + resource_id                    = (known after apply)
+      + resource_type                  = (known after apply)
+      + transit_gateway_attachment_id  = (known after apply)
+      + transit_gateway_route_table_id = (known after apply)
+    }
+
+  # aws_ec2_transit_gateway_vpc_attachment.main will be created
+  + resource "aws_ec2_transit_gateway_vpc_attachment" "main" {
+      + appliance_mode_support                          = "disable"
+      + arn                                             = (known after apply)
+      + dns_support                                     = "enable"
+      + id                                              = (known after apply)
+      + ipv6_support                                    = "disable"
+      + region                                          = "us-east-1"
+      + security_group_referencing_support              = (known after apply)
+      + subnet_ids                                      = (known after apply)
+      + tags                                            = {
+          + "Name"  = "depi-team-1-tgw-main-vpc-attach"
+          + "Owner" = "Person1"
+        }
+      + tags_all                                        = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-tgw-main-vpc-attach"
+          + "Owner"     = "Person1"
+          + "Project"   = "depi-team-1"
+        }
+      + transit_gateway_default_route_table_association = false
+      + transit_gateway_default_route_table_propagation = false
+      + transit_gateway_id                              = (known after apply)
+      + vpc_id                                          = (known after apply)
+      + vpc_owner_id                                    = (known after apply)
+    }
+
+  # aws_eip.nat will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-east-1"
+      + tags                 = {
+          + "Name" = "project2-nat-eip"
+        }
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-nat-eip"
+          + "Project"   = "depi-team-1"
+        }
+    }
+
+  # aws_eip.p3_onprem_router[0] will be created
+  + resource "aws_eip" "p3_onprem_router" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-east-1"
+      + tags                 = {
+          + "Name"  = "depi-team-1-sim-onprem-eip"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-sim-onprem-eip"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+    }
+
+  # aws_eip_association.p3_onprem_router[0] will be created
+  + resource "aws_eip_association" "p3_onprem_router" {
+      + allocation_id        = (known after apply)
+      + id                   = (known after apply)
+      + instance_id          = (known after apply)
+      + network_interface_id = (known after apply)
+      + private_ip_address   = (known after apply)
+      + public_ip            = (known after apply)
+      + region               = "us-east-1"
+    }
+
+  # aws_flow_log.to_cw will be created
+  + resource "aws_flow_log" "to_cw" {
+      + arn                      = (known after apply)
+      + iam_role_arn             = (known after apply)
+      + id                       = (known after apply)
+      + log_destination          = (known after apply)
+      + log_destination_type     = "cloud-watch-logs"
+      + log_format               = (known after apply)
+      + max_aggregation_interval = 600
+      + region                   = "us-east-1"
+      + tags                     = {
+          + "Name" = "p4-flowlog-cw"
+        }
+      + tags_all                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-flowlog-cw"
+          + "Project"   = "depi-team-1"
+        }
+      + traffic_type             = "ALL"
+      + vpc_id                   = (known after apply)
+    }
+
+  # aws_flow_log.to_s3 will be created
+  + resource "aws_flow_log" "to_s3" {
+      + arn                      = (known after apply)
+      + id                       = (known after apply)
+      + log_destination          = (known after apply)
+      + log_destination_type     = "s3"
+      + log_format               = (known after apply)
+      + max_aggregation_interval = 60
+      + region                   = "us-east-1"
+      + tags                     = {
+          + "Name" = "p4-flowlog-s3"
+        }
+      + tags_all                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-flowlog-s3"
+          + "Project"   = "depi-team-1"
+        }
+      + traffic_type             = "ALL"
+      + vpc_id                   = (known after apply)
+    }
+
+  # aws_iam_instance_profile.p2_ec2_ssm will be created
+  + resource "aws_iam_instance_profile" "p2_ec2_ssm" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "depi-team-1-ec2-ssm-profile"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "depi-team-1-ec2-ssm-role"
+      + tags        = {
+          + "Name"  = "depi-team-1-ec2-ssm-profile"
+          + "Owner" = "Person2"
+        }
+      + tags_all    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-ec2-ssm-profile"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # aws_iam_role.flow will be created
+  + resource "aws_iam_role" "flow" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "vpc-flow-logs.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "p4-flowlog-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role.p2_ec2_ssm will be created
+  + resource "aws_iam_role" "p2_ec2_ssm" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "depi-team-1-ec2-ssm-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Name"  = "depi-team-1-ec2-ssm-role"
+          + "Owner" = "Person2"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-ec2-ssm-role"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.flow will be created
+  + resource "aws_iam_role_policy" "flow" {
+      + id          = (known after apply)
+      + name        = (known after apply)
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy_attachment.p2_ec2_ssm_core will be created
+  + resource "aws_iam_role_policy_attachment" "p2_ec2_ssm_core" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = "depi-team-1-ec2-ssm-role"
+    }
+
+  # aws_instance.app will be created
+  + resource "aws_instance" "app" {
+      + ami                                  = "ami-000d209a4fc9822c4"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "depi-team-1-ec2-ssm-profile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "Project-App-EC2"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "Project-App-EC2"
+          + "Project"   = "depi-team-1"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            dnf install -y httpd
+            systemctl start httpd
+            systemctl enable httpd
+            echo "Project 2 - Application Server" > /var/www/html/index.html
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options (known after apply)
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device (known after apply)
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # aws_instance.p3_onprem_router[0] will be created
+  + resource "aws_instance" "p3_onprem_router" {
+      + ami                                  = "ami-000d209a4fc9822c4"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "depi-team-1-ec2-ssm-profile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = false
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name"  = "depi-team-1-sim-onprem-router"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-sim-onprem-router"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            set -euo pipefail
+            dnf update -y
+            dnf install -y libreswan tcpdump nmap-ncat
+            cat <<SYSCTL > /etc/sysctl.d/99-ipsec-router.conf
+            net.ipv4.ip_forward = 1
+            net.ipv4.conf.all.accept_redirects = 0
+            net.ipv4.conf.all.send_redirects = 0
+            SYSCTL
+            sysctl --system
+            systemctl enable --now ipsec
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options (known after apply)
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device (known after apply)
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # aws_internet_gateway.main will be created
+  + resource "aws_internet_gateway" "main" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Name" = "project2-internet-gateway"
+        }
+      + tags_all = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-internet-gateway"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # aws_internet_gateway.p3_onprem[0] will be created
+  + resource "aws_internet_gateway" "p3_onprem" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Name"  = "depi-team-1-sim-onprem-igw"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-sim-onprem-igw"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # aws_lb.app will be created
+  + resource "aws_lb" "app" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "project-app-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "us-east-1"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Name" = "Project-Application-Load-Balancer"
+        }
+      + tags_all                                                     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "Project-Application-Load-Balancer"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "us-east-1"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # aws_lb_target_group.app will be created
+  + resource "aws_lb_target_group" "app" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "project-app-target-group"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-east-1"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Name" = "Project-App-Target-Group"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "Project-App-Target-Group"
+          + "Project"   = "depi-team-1"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 30
+          + matcher             = "200"
+          + path                = "/"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = (known after apply)
+          + unhealthy_threshold = 2
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_lb_target_group_attachment.app will be created
+  + resource "aws_lb_target_group_attachment" "app" {
+      + id               = (known after apply)
+      + port             = 80
+      + region           = "us-east-1"
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # aws_nat_gateway.main will be created
+  + resource "aws_nat_gateway" "main" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "us-east-1"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "project2-nat-gateway"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-nat-gateway"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # aws_network_acl.p2_private will be created
+  + resource "aws_network_acl" "p2_private" {
+      + arn        = (known after apply)
+      + egress     = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 130
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 443
+              + protocol        = "tcp"
+              + rule_no         = 120
+              + to_port         = 443
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.0.0/16"
+              + from_port       = 0
+              + protocol        = "-1"
+              + rule_no         = 100
+              + to_port         = 0
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "192.168.0.0/16"
+              + from_port       = 0
+              + protocol        = "-1"
+              + rule_no         = 110
+              + to_port         = 0
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id         = (known after apply)
+      + ingress    = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 120
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.0.0/16"
+              + from_port       = 0
+              + protocol        = "-1"
+              + rule_no         = 100
+              + to_port         = 0
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "192.168.0.0/16"
+              + from_port       = 0
+              + protocol        = "-1"
+              + rule_no         = 110
+              + to_port         = 0
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + owner_id   = (known after apply)
+      + region     = "us-east-1"
+      + subnet_ids = (known after apply)
+      + tags       = {
+          + "Name"  = "depi-team-1-private-nacl"
+          + "Owner" = "Person2"
+        }
+      + tags_all   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-private-nacl"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id     = (known after apply)
+    }
+
+  # aws_network_acl.p2_public will be created
+  + resource "aws_network_acl" "p2_public" {
+      + arn        = (known after apply)
+      + egress     = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 120
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 443
+              + protocol        = "tcp"
+              + rule_no         = 110
+              + to_port         = 443
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 80
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 80
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id         = (known after apply)
+      + ingress    = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 120
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 443
+              + protocol        = "tcp"
+              + rule_no         = 110
+              + to_port         = 443
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "0.0.0.0/0"
+              + from_port       = 80
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 80
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + owner_id   = (known after apply)
+      + region     = "us-east-1"
+      + subnet_ids = (known after apply)
+      + tags       = {
+          + "Name"  = "depi-team-1-public-nacl"
+          + "Owner" = "Person2"
+        }
+      + tags_all   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-public-nacl"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id     = (known after apply)
+    }
+
+  # aws_route.p1_private_to_onprem_tgw will be created
+  + resource "aws_route" "p1_private_to_onprem_tgw" {
+      + destination_cidr_block = "192.168.0.0/16"
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+      + transit_gateway_id     = (known after apply)
+    }
+
+  # aws_route.private_internet will be created
+  + resource "aws_route" "private_internet" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+
+  # aws_route_table.p3_onprem_public[0] will be created
+  + resource "aws_route_table" "p3_onprem_public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name"  = "depi-team-1-sim-onprem-rt"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-sim-onprem-rt"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table.private will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "project2-private-route-table"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-private-route-table"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "project2-public-route-table"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-public-route-table"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table_association.p3_onprem_public[0] will be created
+  + resource "aws_route_table_association" "p3_onprem_public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.private_1 will be created
+  + resource "aws_route_table_association" "private_1" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.private_2 will be created
+  + resource "aws_route_table_association" "private_2" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public_1 will be created
+  + resource "aws_route_table_association" "public_1" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public_2 will be created
+  + resource "aws_route_table_association" "public_2" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_s3_bucket.athena_results will be created
+  + resource "aws_s3_bucket" "athena_results" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "depi-team-1-p4-athena-results-026249143418"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket.flow will be created
+  + resource "aws_s3_bucket" "flow" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "depi-team-1-p4-flowlogs-026249143418"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket.p3_ir_evidence will be created
+  + resource "aws_s3_bucket" "p3_ir_evidence" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "depi-team-1-ir-evidence-026249143418"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "Name"    = "depi-team-1-ir-evidence"
+          + "Owner"   = "Person3"
+          + "Purpose" = "IR-Forensics"
+          + "Track"   = "Hybrid-Connectivity"
+        }
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-ir-evidence"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Purpose"   = "IR-Forensics"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket.site will be created
+  + resource "aws_s3_bucket" "site" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "depi-team-1-p4-site-026249143418"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket_policy.site will be created
+  + resource "aws_s3_bucket_policy" "site" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+      + region = "us-east-1"
+    }
+
+  # aws_s3_bucket_public_access_block.athena_results will be created
+  + resource "aws_s3_bucket_public_access_block" "athena_results" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_public_access_block.flow will be created
+  + resource "aws_s3_bucket_public_access_block" "flow" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_public_access_block.p3_ir_evidence will be created
+  + resource "aws_s3_bucket_public_access_block" "p3_ir_evidence" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_public_access_block.site will be created
+  + resource "aws_s3_bucket_public_access_block" "site" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.p3_ir_evidence will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "p3_ir_evidence" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.site will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "site" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.p3_ir_evidence will be created
+  + resource "aws_s3_bucket_versioning" "p3_ir_evidence" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # aws_s3_object.index will be created
+  + resource "aws_s3_object" "index" {
+      + acl                    = (known after apply)
+      + arn                    = (known after apply)
+      + bucket                 = (known after apply)
+      + bucket_key_enabled     = (known after apply)
+      + checksum_crc32         = (known after apply)
+      + checksum_crc32c        = (known after apply)
+      + checksum_crc64nvme     = (known after apply)
+      + checksum_sha1          = (known after apply)
+      + checksum_sha256        = (known after apply)
+      + content                = "<html><body><h1>DEPI Team 1 - Secure Edge Lab</h1><p>Served via CloudFront + private S3 (OAC).</p></body></html>"
+      + content_type           = "text/html"
+      + etag                   = (known after apply)
+      + force_destroy          = false
+      + id                     = (known after apply)
+      + key                    = "index.html"
+      + kms_key_id             = (known after apply)
+      + region                 = "us-east-1"
+      + server_side_encryption = (known after apply)
+      + storage_class          = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + version_id             = (known after apply)
+    }
+
+  # aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "Allow public HTTP/HTTPS inbound and forward HTTP strictly to EC2 App SG"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "depi-team-1-alb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name"  = "depi-team-1-alb-sg"
+          + "Owner" = "Person2"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-alb-sg"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.client_vpn will be created
+  + resource "aws_security_group" "client_vpn" {
+      + arn                    = (known after apply)
+      + description            = "Least-privilege SG applied to AWS Client VPN Endpoint"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "depi-team-1-client-vpn-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name"  = "depi-team-1-client-vpn-sg"
+          + "Owner" = "Person2"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-client-vpn-sg"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.ec2 will be created
+  + resource "aws_security_group" "ec2" {
+      + arn                    = (known after apply)
+      + description            = "Least-privilege SG for private EC2 App tier"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "depi-team-1-ec2-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name"  = "depi-team-1-ec2-sg"
+          + "Owner" = "Person2"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-ec2-sg"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.endpoints will be created
+  + resource "aws_security_group" "endpoints" {
+      + arn                    = (known after apply)
+      + description            = "Allow HTTPS from workload SG to interface endpoints"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + description      = "HTTPS from workload"
+              + from_port        = 443
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 443
+            },
+        ]
+      + name                   = "p4-vpce-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "p4-vpce-sg"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-vpce-sg"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.ir_isolation will be created
+  + resource "aws_security_group" "ir_isolation" {
+      + arn                    = (known after apply)
+      + description            = "Quarantine SG with zero ingress and zero egress rules for IR containment"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "depi-team-1-ir-isolation-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name"    = "depi-team-1-ir-isolation-sg"
+          + "Owner"   = "Person2"
+          + "Purpose" = "IR-Containment"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-ir-isolation-sg"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+          + "Purpose"   = "IR-Containment"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.p3_onprem_router[0] will be created
+  + resource "aws_security_group" "p3_onprem_router" {
+      + arn                    = (known after apply)
+      + description            = "Allow IPsec (IKE/NAT-T/ESP) and lab management for simulated on-prem router"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "Allow all outbound"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "IKE (IPsec)"
+              + from_port        = 500
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "udp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 500
+            },
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "IPsec NAT-T"
+              + from_port        = 4500
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "udp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 4500
+            },
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "SSH from admin CIDR"
+              + from_port        = 22
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 22
+            },
+          + {
+              + cidr_blocks      = [
+                  + "10.0.0.0/16",
+                ]
+              + description      = "ICMP from AWS Main VPC"
+              + from_port        = -1
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "icmp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = -1
+            },
+        ]
+      + name                   = "depi-team-1-sim-onprem-vpn-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name"  = "depi-team-1-sim-onprem-vpn-sg"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-sim-onprem-vpn-sg"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.rds will be created
+  + resource "aws_security_group" "rds" {
+      + arn                    = (known after apply)
+      + description            = "Allow MySQL inbound strictly from EC2 App SG"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "depi-team-1-rds-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name"  = "depi-team-1-rds-sg"
+          + "Owner" = "Person2"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-rds-sg"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_sns_topic.alerts will be created
+  + resource "aws_sns_topic" "alerts" {
+      + arn                         = (known after apply)
+      + beginning_archive_time      = (known after apply)
+      + content_based_deduplication = false
+      + fifo_throughput_scope       = (known after apply)
+      + fifo_topic                  = false
+      + id                          = (known after apply)
+      + maximum_message_size        = (known after apply)
+      + name                        = "p4-network-alerts"
+      + name_prefix                 = (known after apply)
+      + owner                       = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + signature_version           = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + tracing_config              = (known after apply)
+    }
+
+  # aws_subnet.p3_onprem_public[0] will be created
+  + resource "aws_subnet" "p3_onprem_public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "192.168.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name"  = "depi-team-1-sim-onprem-public-subnet"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-sim-onprem-public-subnet"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.private_1 will be created
+  + resource "aws_subnet" "private_1" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "project2-private-subnet-1"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-private-subnet-1"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.private_2 will be created
+  + resource "aws_subnet" "private_2" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.12.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "project2-private-subnet-2"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-private-subnet-2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.public_1 will be created
+  + resource "aws_subnet" "public_1" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "project2-public-subnet-1"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-public-subnet-1"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.public_2 will be created
+  + resource "aws_subnet" "public_2" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "project2-public-subnet-2"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "project2-public-subnet-2"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_vpc.main will be created
+  + resource "aws_vpc" "main" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Environment" = "Development"
+          + "Name"        = "project2-main-vpc"
+          + "Owner"       = "Mustafa"
+        }
+      + tags_all                             = {
+          + "Environment" = "Development"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "project2-main-vpc"
+          + "Owner"       = "Mustafa"
+          + "Project"     = "depi-team-1"
+        }
+    }
+
+  # aws_vpc.p3_onprem[0] will be created
+  + resource "aws_vpc" "p3_onprem" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "192.168.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Name"  = "depi-team-1-sim-onprem-vpc"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-sim-onprem-vpc"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+    }
+
+  # aws_vpc_endpoint.interface["ec2messages"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.ec2messages"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "p4-ec2messages-endpoint"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-ec2messages-endpoint"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # aws_vpc_endpoint.interface["logs"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.logs"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "p4-logs-endpoint"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-logs-endpoint"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # aws_vpc_endpoint.interface["ssm"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.ssm"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "p4-ssm-endpoint"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-ssm-endpoint"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # aws_vpc_endpoint.interface["ssmmessages"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.ssmmessages"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "p4-ssmmessages-endpoint"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-ssmmessages-endpoint"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "p4-s3-gateway-endpoint"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "p4-s3-gateway-endpoint"
+          + "Project"   = "depi-team-1"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # aws_vpc_security_group_egress_rule.alb_to_ec2_http will be created
+  + resource "aws_vpc_security_group_egress_rule" "alb_to_ec2_http" {
+      + arn                          = (known after apply)
+      + description                  = "Forward HTTP strictly to EC2 App SG"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                      = 80
+    }
+
+  # aws_vpc_security_group_egress_rule.client_vpn_to_onprem will be created
+  + resource "aws_vpc_security_group_egress_rule" "client_vpn_to_onprem" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "192.168.0.0/16"
+      + description            = "Allow Client VPN users to reach On-Premises CIDR via TGW"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+    }
+
+  # aws_vpc_security_group_egress_rule.client_vpn_to_vpc will be created
+  + resource "aws_vpc_security_group_egress_rule" "client_vpn_to_vpc" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.0.0.0/16"
+      + description            = "Allow Client VPN users to reach Main VPC"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+    }
+
+  # aws_vpc_security_group_egress_rule.ec2_https_out will be created
+  + resource "aws_vpc_security_group_egress_rule" "ec2_https_out" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow HTTPS outbound for package repos, NAT egress, and VPC Endpoints"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                = 443
+    }
+
+  # aws_vpc_security_group_egress_rule.ec2_to_onprem will be created
+  + resource "aws_vpc_security_group_egress_rule" "ec2_to_onprem" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "192.168.0.0/16"
+      + description            = "Allow outbound traffic to On-Premises CIDR via Transit Gateway"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+    }
+
+  # aws_vpc_security_group_egress_rule.ec2_to_rds_mysql will be created
+  + resource "aws_vpc_security_group_egress_rule" "ec2_to_rds_mysql" {
+      + arn                          = (known after apply)
+      + description                  = "Allow MySQL outbound strictly to RDS SG"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                      = 3306
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_http_in will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_http_in" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow inbound HTTP from internet"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_https_in will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_https_in" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow inbound HTTPS from internet"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                = 443
+    }
+
+  # aws_vpc_security_group_ingress_rule.ec2_http_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ec2_http_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "Allow HTTP from ALB SG"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                      = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.ec2_http_from_client_vpn will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ec2_http_from_client_vpn" {
+      + arn                          = (known after apply)
+      + description                  = "Allow HTTP from AWS Client VPN SG"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                      = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.ec2_http_from_onprem will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ec2_http_from_onprem" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "192.168.0.0/16"
+      + description            = "Allow HTTP from On-Premises CIDR via Transit Gateway"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.ec2_icmp_from_client_vpn will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ec2_icmp_from_client_vpn" {
+      + arn                          = (known after apply)
+      + description                  = "Allow ICMP ping from AWS Client VPN SG"
+      + from_port                    = -1
+      + id                           = (known after apply)
+      + ip_protocol                  = "icmp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                      = -1
+    }
+
+  # aws_vpc_security_group_ingress_rule.ec2_icmp_from_onprem will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ec2_icmp_from_onprem" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "192.168.0.0/16"
+      + description            = "Allow ICMP ping from On-Premises CIDR via Transit Gateway"
+      + from_port              = -1
+      + id                     = (known after apply)
+      + ip_protocol            = "icmp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                = -1
+    }
+
+  # aws_vpc_security_group_ingress_rule.rds_mysql_from_ec2 will be created
+  + resource "aws_vpc_security_group_ingress_rule" "rds_mysql_from_ec2" {
+      + arn                          = (known after apply)
+      + description                  = "Allow MySQL strictly from EC2 App SG"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "depi-team-1"
+        }
+      + to_port                      = 3306
+    }
+
+  # aws_vpn_connection.p3_onprem_to_tgw will be created
+  + resource "aws_vpn_connection" "p3_onprem_to_tgw" {
+      + arn                            = (known after apply)
+      + core_network_arn               = (known after apply)
+      + core_network_attachment_arn    = (known after apply)
+      + customer_gateway_configuration = (sensitive value)
+      + customer_gateway_id            = (known after apply)
+      + enable_acceleration            = (known after apply)
+      + id                             = (known after apply)
+      + local_ipv4_network_cidr        = (known after apply)
+      + local_ipv6_network_cidr        = (known after apply)
+      + outside_ip_address_type        = (known after apply)
+      + preshared_key_arn              = (known after apply)
+      + preshared_key_storage          = (known after apply)
+      + region                         = "us-east-1"
+      + remote_ipv4_network_cidr       = (known after apply)
+      + remote_ipv6_network_cidr       = (known after apply)
+      + routes                         = (known after apply)
+      + static_routes_only             = true
+      + tags                           = {
+          + "Name"  = "depi-team-1-s2s-vpn-tgw"
+          + "Owner" = "Person3"
+          + "Track" = "Hybrid-Connectivity"
+        }
+      + tags_all                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-s2s-vpn-tgw"
+          + "Owner"     = "Person3"
+          + "Project"   = "depi-team-1"
+          + "Track"     = "Hybrid-Connectivity"
+        }
+      + transit_gateway_attachment_id  = (known after apply)
+      + transit_gateway_id             = (known after apply)
+      + tunnel1_address                = (known after apply)
+      + tunnel1_bgp_asn                = (known after apply)
+      + tunnel1_bgp_holdtime           = (known after apply)
+      + tunnel1_cgw_inside_address     = (known after apply)
+      + tunnel1_inside_cidr            = (known after apply)
+      + tunnel1_inside_ipv6_cidr       = (known after apply)
+      + tunnel1_preshared_key          = (sensitive value)
+      + tunnel1_vgw_inside_address     = (known after apply)
+      + tunnel2_address                = (known after apply)
+      + tunnel2_bgp_asn                = (known after apply)
+      + tunnel2_bgp_holdtime           = (known after apply)
+      + tunnel2_cgw_inside_address     = (known after apply)
+      + tunnel2_inside_cidr            = (known after apply)
+      + tunnel2_inside_ipv6_cidr       = (known after apply)
+      + tunnel2_preshared_key          = (sensitive value)
+      + tunnel2_vgw_inside_address     = (known after apply)
+      + tunnel_bandwidth               = (known after apply)
+      + tunnel_inside_ip_version       = (known after apply)
+      + type                           = "ipsec.1"
+      + vgw_telemetry                  = (known after apply)
+
+      + tunnel1_log_options {
+          + cloudwatch_log_options {
+              + log_enabled       = true
+              + log_group_arn     = (known after apply)
+              + log_output_format = "json"
+            }
+        }
+
+      + tunnel2_log_options {
+          + cloudwatch_log_options {
+              + log_enabled       = true
+              + log_group_arn     = (known after apply)
+              + log_output_format = "json"
+            }
+        }
+    }
+
+  # aws_wafv2_web_acl.p2_alb_waf will be created
+  + resource "aws_wafv2_web_acl" "p2_alb_waf" {
+      + application_integration_url = (known after apply)
+      + arn                         = (known after apply)
+      + capacity                    = (known after apply)
+      + description                 = "Regional WAFv2 protecting public ALB against floods, OWASP common attacks, and SQLi"
+      + id                          = (known after apply)
+      + lock_token                  = (known after apply)
+      + name                        = "depi-team-1-alb-waf"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + scope                       = "REGIONAL"
+      + tags                        = {
+          + "Name"  = "depi-team-1-alb-waf"
+          + "Owner" = "Person2"
+        }
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "depi-team-1-alb-waf"
+          + "Owner"     = "Person2"
+          + "Project"   = "depi-team-1"
+        }
+
+      + default_action {
+          + allow {
+            }
+        }
+
+      + rule {
+          + name     = "RateLimitPerIP"
+          + priority = 1
+
+          + action {
+              + block {
+                }
+            }
+
+          + statement {
+              + rate_based_statement {
+                  + aggregate_key_type    = "IP"
+                  + evaluation_window_sec = 300
+                  + limit                 = 1000
+                }
+            }
+
+          + visibility_config {
+              + cloudwatch_metrics_enabled = true
+              + metric_name                = "depi-team-1-waf-rate-limit"
+              + sampled_requests_enabled   = true
+            }
+        }
+      + rule {
+          + name     = "AWSManagedRulesCommonRuleSet"
+          + priority = 2
+
+          + override_action {
+              + none {}
+            }
+
+          + statement {
+              + managed_rule_group_statement {
+                  + name        = "AWSManagedRulesCommonRuleSet"
+                  + vendor_name = "AWS"
+                    # (1 unchanged attribute hidden)
+                }
+            }
+
+          + visibility_config {
+              + cloudwatch_metrics_enabled = true
+              + metric_name                = "depi-team-1-waf-common-rules"
+              + sampled_requests_enabled   = true
+            }
+        }
+      + rule {
+          + name     = "AWSManagedRulesSQLiRuleSet"
+          + priority = 3
+
+          + override_action {
+              + none {}
+            }
+
+          + statement {
+              + managed_rule_group_statement {
+                  + name        = "AWSManagedRulesSQLiRuleSet"
+                  + vendor_name = "AWS"
+                    # (1 unchanged attribute hidden)
+                }
+            }
+
+          + visibility_config {
+              + cloudwatch_metrics_enabled = true
+              + metric_name                = "depi-team-1-waf-sqli-rules"
+              + sampled_requests_enabled   = true
+            }
+        }
+
+      + visibility_config {
+          + cloudwatch_metrics_enabled = true
+          + metric_name                = "depi-team-1-alb-waf"
+          + sampled_requests_enabled   = true
+        }
+    }
+
+  # aws_wafv2_web_acl_association.p2_alb_waf will be created
+  + resource "aws_wafv2_web_acl_association" "p2_alb_waf" {
+      + id           = (known after apply)
+      + region       = "us-east-1"
+      + resource_arn = (known after apply)
+      + web_acl_arn  = (known after apply)
+    }
+
+  # tls_cert_request.p3_vpn_client[0] will be created
+  + resource "tls_cert_request" "p3_vpn_client" {
+      + cert_request_pem   = (known after apply)
+      + id                 = (known after apply)
+      + key_algorithm      = (known after apply)
+      + private_key_pem    = (sensitive value)
+      + private_key_pem_wo = (write-only attribute)
+
+      + subject {
+          + common_name  = "client1.depi-team-1.vpn.local"
+          + organization = "Project2-NetSec"
+        }
+    }
+
+  # tls_cert_request.p3_vpn_server[0] will be created
+  + resource "tls_cert_request" "p3_vpn_server" {
+      + cert_request_pem   = (known after apply)
+      + dns_names          = [
+          + "server.depi-team-1.vpn.local",
+        ]
+      + id                 = (known after apply)
+      + key_algorithm      = (known after apply)
+      + private_key_pem    = (sensitive value)
+      + private_key_pem_wo = (write-only attribute)
+
+      + subject {
+          + common_name  = "server.depi-team-1.vpn.local"
+          + organization = "Project2-NetSec"
+        }
+    }
+
+  # tls_locally_signed_cert.p3_vpn_client[0] will be created
+  + resource "tls_locally_signed_cert" "p3_vpn_client" {
+      + allowed_uses          = [
+          + "key_encipherment",
+          + "digital_signature",
+          + "client_auth",
+        ]
+      + ca_cert_pem           = (known after apply)
+      + ca_key_algorithm      = (known after apply)
+      + ca_private_key_pem    = (sensitive value)
+      + ca_private_key_pem_wo = (write-only attribute)
+      + cert_pem              = (known after apply)
+      + cert_request_pem      = (known after apply)
+      + early_renewal_hours   = 0
+      + id                    = (known after apply)
+      + is_ca_certificate     = false
+      + max_path_length       = (known after apply)
+      + ready_for_renewal     = false
+      + set_subject_key_id    = false
+      + validity_end_time     = (known after apply)
+      + validity_period_hours = 8760
+      + validity_start_time   = (known after apply)
+    }
+
+  # tls_locally_signed_cert.p3_vpn_server[0] will be created
+  + resource "tls_locally_signed_cert" "p3_vpn_server" {
+      + allowed_uses          = [
+          + "key_encipherment",
+          + "digital_signature",
+          + "server_auth",
+        ]
+      + ca_cert_pem           = (known after apply)
+      + ca_key_algorithm      = (known after apply)
+      + ca_private_key_pem    = (sensitive value)
+      + ca_private_key_pem_wo = (write-only attribute)
+      + cert_pem              = (known after apply)
+      + cert_request_pem      = (known after apply)
+      + early_renewal_hours   = 0
+      + id                    = (known after apply)
+      + is_ca_certificate     = false
+      + max_path_length       = (known after apply)
+      + ready_for_renewal     = false
+      + set_subject_key_id    = false
+      + validity_end_time     = (known after apply)
+      + validity_period_hours = 8760
+      + validity_start_time   = (known after apply)
+    }
+
+  # tls_private_key.p3_vpn_ca[0] will be created
+  + resource "tls_private_key" "p3_vpn_ca" {
+      + algorithm                     = "RSA"
+      + ecdsa_curve                   = "P224"
+      + id                            = (known after apply)
+      + private_key_openssh           = (sensitive value)
+      + private_key_pem               = (sensitive value)
+      + private_key_pem_pkcs8         = (sensitive value)
+      + public_key_fingerprint_md5    = (known after apply)
+      + public_key_fingerprint_sha256 = (known after apply)
+      + public_key_openssh            = (known after apply)
+      + public_key_pem                = (known after apply)
+      + rsa_bits                      = 2048
+    }
+
+  # tls_private_key.p3_vpn_client[0] will be created
+  + resource "tls_private_key" "p3_vpn_client" {
+      + algorithm                     = "RSA"
+      + ecdsa_curve                   = "P224"
+      + id                            = (known after apply)
+      + private_key_openssh           = (sensitive value)
+      + private_key_pem               = (sensitive value)
+      + private_key_pem_pkcs8         = (sensitive value)
+      + public_key_fingerprint_md5    = (known after apply)
+      + public_key_fingerprint_sha256 = (known after apply)
+      + public_key_openssh            = (known after apply)
+      + public_key_pem                = (known after apply)
+      + rsa_bits                      = 2048
+    }
+
+  # tls_private_key.p3_vpn_server[0] will be created
+  + resource "tls_private_key" "p3_vpn_server" {
+      + algorithm                     = "RSA"
+      + ecdsa_curve                   = "P224"
+      + id                            = (known after apply)
+      + private_key_openssh           = (sensitive value)
+      + private_key_pem               = (sensitive value)
+      + private_key_pem_pkcs8         = (sensitive value)
+      + public_key_fingerprint_md5    = (known after apply)
+      + public_key_fingerprint_sha256 = (known after apply)
+      + public_key_openssh            = (known after apply)
+      + public_key_pem                = (known after apply)
+      + rsa_bits                      = 2048
+    }
+
+  # tls_self_signed_cert.p3_vpn_ca[0] will be created
+  + resource "tls_self_signed_cert" "p3_vpn_ca" {
+      + allowed_uses          = [
+          + "cert_signing",
+          + "crl_signing",
+        ]
+      + cert_pem              = (known after apply)
+      + early_renewal_hours   = 0
+      + id                    = (known after apply)
+      + is_ca_certificate     = true
+      + key_algorithm         = (known after apply)
+      + max_path_length       = (known after apply)
+      + private_key_pem       = (sensitive value)
+      + private_key_pem_wo    = (write-only attribute)
+      + ready_for_renewal     = false
+      + set_authority_key_id  = false
+      + set_subject_key_id    = false
+      + validity_end_time     = (known after apply)
+      + validity_period_hours = 8760
+      + validity_start_time   = (known after apply)
+
+      + subject {
+          + common_name  = "depi-team-1.vpn.ca"
+          + organization = "Project2-NetSec"
+        }
+    }
+
+Plan: 128 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alb_dns_name                      = (known after apply)
+  + ec2_private_ip                    = (known after apply)
+  + p2_alb_security_group_id          = (known after apply)
+  + p2_client_vpn_security_group_id   = (known after apply)
+  + p2_ec2_security_group_id          = (known after apply)
+  + p2_ec2_ssm_instance_profile       = "depi-team-1-ec2-ssm-profile"
+  + p2_ir_isolation_security_group_id = (known after apply)
+  + p2_rds_security_group_id          = (known after apply)
+  + p2_waf_web_acl_arn                = (known after apply)
+  + p3_client_vpn_client_cert_pem     = (sensitive value)
+  + p3_client_vpn_client_key_pem      = (sensitive value)
+  + p3_client_vpn_dns_name            = (known after apply)
+  + p3_client_vpn_endpoint_id         = (known after apply)
+  + p3_ir_evidence_bucket             = "depi-team-1-ir-evidence-026249143418"
+  + p3_s2s_vpn_connection_id          = (known after apply)
+  + p3_s2s_vpn_tgw_attachment_id      = (known after apply)
+  + p3_s2s_vpn_tunnel1_address        = (known after apply)
+  + p3_s2s_vpn_tunnel1_preshared_key  = (sensitive value)
+  + p3_s2s_vpn_tunnel2_address        = (known after apply)
+  + p3_s2s_vpn_tunnel2_preshared_key  = (sensitive value)
+  + p3_sim_onprem_router_public_ip    = (known after apply)
+  + p4_athena_workgroup               = "p4-network-analysis"
+  + p4_cloudfront_domain              = (known after apply)
+  + p4_flowlog_bucket                 = "depi-team-1-p4-flowlogs-026249143418"
+  + p4_flowlog_log_group              = "/depi/p4/vpc-flow-logs"
+  + p4_interface_endpoint_ids         = {
+      + ec2messages = (known after apply)
+      + logs        = (known after apply)
+      + ssm         = (known after apply)
+      + ssmmessages = (known after apply)
+    }
+  + p4_s3_endpoint_id                 = (known after apply)
+  + p4_site_bucket                    = "depi-team-1-p4-site-026249143418"
+  + private_subnet_ids                = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + public_subnet_ids                 = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + rds_endpoint                      = (known after apply)
+  + vpc_id                            = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...

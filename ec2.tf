@@ -21,7 +21,8 @@ resource "aws_instance" "app" {
 
   subnet_id = aws_subnet.private_1.id
 
-  vpc_security_group_ids = [var.ec2_security_group_id]
+  vpc_security_group_ids = [aws_security_group.ec2.id]
+  iam_instance_profile   = aws_iam_instance_profile.p2_ec2_ssm.name
 
   user_data = <<-EOF
     #!/bin/bash
@@ -30,6 +31,12 @@ resource "aws_instance" "app" {
     systemctl enable httpd
     echo "Project 2 - Application Server" > /var/www/html/index.html
   EOF
+
+  depends_on = [
+    aws_route.private_internet,
+    aws_route_table_association.private_1,
+    aws_vpc_endpoint.s3,
+  ]
 
   tags = {
     Name = "Project-App-EC2"

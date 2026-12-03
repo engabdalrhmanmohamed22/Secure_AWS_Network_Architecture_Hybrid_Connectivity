@@ -59,6 +59,12 @@ variable "p3_onprem_instance_type" {
   default     = "t3.micro"
 }
 
+variable "p3_onprem_key_name" {
+  description = "Optional EC2 Key Pair name for SSH access to the simulated on-premises VPN router."
+  type        = string
+  default     = ""
+}
+
 variable "p3_admin_cidr" {
   description = "Your public IP/32 allowed to SSH into the simulated on-premises router for troubleshooting."
   type        = string
